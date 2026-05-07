@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>未名搭子 · Product Design Showcase</title>
+  <meta name="description" content="燕园里一种刚刚好的相遇方式。Peking University campus social prototype — design + algorithm playground." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <!-- ============================ Top Nav ============================ -->
+  <header class="topbar" id="topbar">
+    <a class="brand" href="#hero">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="22" height="22">
+          <circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="1.4" />
+          <path d="M9 20 Q16 8 23 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          <circle cx="16" cy="16" r="2" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <em>未名搭子</em>
+        <small>Weiming Daazi</small>
+      </span>
+    </a>
+    <nav class="topnav">
+      <a href="#palette">视觉</a>
+      <a href="#mode">首页</a>
+      <a href="#profile">主页</a>
+      <a href="#solo">详情</a>
+      <a href="#lab">算法</a>
+    </nav>
+    <a class="topcta" href="#lab">体验算法 →</a>
+  </header>
+
+  <!-- ============================ Hero ============================ -->
+  <section class="hero" id="hero">
+    <div class="hero-grid">
+      <div class="hero-eyebrow">
+        <span class="dot dot-crimson"></span>
+        <span>Product Design Showcase · v0.1</span>
+      </div>
+
+      <h1 class="hero-title">
+        燕园里一种<br/>
+        <em>刚刚好</em>的相遇方式。
+      </h1>
+
+      <p class="hero-sub">
+        不是又一个匹配工具，是给那个"想去未名湖夜骑、又不想发朋友圈"的傍晚<br/>
+        一个体面的出口。
+        <span class="en">A campus-native social layer for Peking University.</span>
+      </p>
+
+      <div class="hero-meta">
+        <div class="meta-cell">
+          <small>核心机制</small>
+          <strong>四维信誉互评</strong>
+        </div>
+        <div class="meta-cell">
+          <small>匹配半径</small>
+          <strong>1.5 km · 90 min</strong>
+        </div>
+        <div class="meta-cell">
+          <small>衰减指数 G</small>
+          <strong>1.6</strong>
+        </div>
+        <div class="meta-cell">
+          <small>设计语言</small>
+          <strong>书卷气 + Bento</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-orb" aria-hidden="true">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+  </section>
+
+  <!-- ============================ Palette ============================ -->
+  <section class="palette" id="palette">
+    <header class="section-head">
+      <span class="kicker">01 · Visual Language</span>
+      <h2>从燕园物候里取色，不从设计软件里调色。</h2>
+      <p>三个核心色都对应燕园某个真实时辰的颜色感受，避开"印刷版北大红"的庄严，留住识别度。</p>
+    </header>
+
+    <div class="palette-grid">
+      <article class="swatch swatch-crimson">
+        <div class="swatch-chip"></div>
+        <div class="swatch-meta">
+          <small>Primary</small>
+          <h3>未名红 · Yanyuan Crimson</h3>
+          <code>#D63B43</code>
+          <p>主 CTA、品牌识别、关键状态。比 <code>#94070A</code> 高 18% 明度——"晨光透过红墙"的那一层。</p>
+        </div>
+      </article>
+
+      <article class="swatch swatch-cyan">
+        <div class="swatch-chip"></div>
+        <div class="swatch-meta">
+          <small>Secondary</small>
+          <h3>湖光青 · Weiming Cyan</h3>
+          <code>#7BB3C9</code>
+          <p>信誉雷达填充、Tab 激活、信息卡。冬末未名湖晨雾的色温，比海军蓝多一层水汽感。</p>
+        </div>
+      </article>
+
+      <article class="swatch swatch-gold">
+        <div class="swatch-chip"></div>
+        <div class="swatch-meta">
+          <small>Accent</small>
+          <h3>银杏金 · Ginkgo Glow</h3>
+          <code>#E8C547</code>
+          <p>校园彩蛋徽章、点赞高亮、成就奖励。仅作高光出现，全版面占比 ≤ 8%。</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============================ Mode Switcher ============================ -->
+  <section class="mode" id="mode">
+    <header class="section-head">
+      <span class="kicker">02 · Home · Mode Switcher</span>
+      <h2>一个开关，两种校园生活。</h2>
+      <p>「寻找搭子」走 Bento 卡片堆叠的高密度信息；「一人玩耍」走双列瀑布流的杂志感留白。切换时背景色温从冷转暖，像翻书。</p>
+    </header>
+
+    <div class="phone-frame">
+      <div class="phone-bezel">
+        <div class="phone-screen" id="phoneScreen">
+          <!-- Status bar -->
+          <div class="phone-status">
+            <span>9:41</span>
+            <span class="phone-notch"></span>
+            <span>•••</span>
+          </div>
+
+          <!-- Mode pill -->
+          <div class="mode-pill" id="modePill" role="tablist">
+            <button class="mode-tab is-active" data-mode="match" role="tab" aria-selected="true">
+              <span class="mode-icon">⊙</span> 寻找搭子
+            </button>
+            <button class="mode-tab" data-mode="solo" role="tab" aria-selected="false">
+              <span class="mode-icon">○</span> 一人玩耍
+            </button>
+            <span class="mode-thumb" id="modeThumb" aria-hidden="true"></span>
+          </div>
+
+          <!-- Mode A: 寻找搭子 -->
+          <div class="mode-pane mode-pane-match is-active" data-pane="match">
+            <div class="card-stack" id="cardStack"><!-- injected --></div>
+            <div class="card-actions">
+              <button class="cta-circle cta-skip" id="btnSkip" aria-label="跳过">
+                <svg viewBox="0 0 24 24" width="20" height="20"><path d="M6 6 L18 18 M18 6 L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              </button>
+              <button class="cta-pill cta-hi" id="btnHi">
+                <span>💬</span> 打个招呼
+              </button>
+              <button class="cta-circle cta-invite" id="btnInvite" aria-label="邀请">
+                <svg viewBox="0 0 24 24" width="22" height="22"><path d="M5 12 L10 17 L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Mode B: 一人玩耍 -->
+          <div class="mode-pane mode-pane-solo" data-pane="solo">
+            <div class="masonry" id="masonry"><!-- injected --></div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="phone-side">
+        <h4>交互细节</h4>
+        <ul class="hint-list">
+          <li><b>切换</b>：背景从 <code>#FAF7F0</code> → <code>#F5F0E6</code>，Spring(220, 26)。</li>
+          <li><b>左滑跳过</b>：卡片旋转 -8° 飞出。</li>
+          <li><b>右滑邀请</b>：飞出右上 + 6 颗银杏金粒子（克制）。</li>
+          <li><b>瀑布流</b>：右列起点错位 64px，避免两列对齐的呆板。</li>
+          <li><b>Loading</b>：用银杏叶旋转代替通用菊花圈。</li>
+        </ul>
+        <div class="hint-foot">
+          <small>试试点下方按钮 →</small>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============================ Profile / Radar ============================ -->
+  <section class="profile" id="profile">
+    <header class="section-head">
+      <span class="kicker">03 · Profile · Reputation Radar</span>
+      <h2>把"靠谱"画成一个形状，而不是一道分数线。</h2>
+      <p>四维度只反映在<b>形状的丰满或凹陷</b>上，不显示低分明细。机制层面阻断网络暴力的可能。</p>
+    </header>
+
+    <div class="profile-bento">
+      <!-- Identity card -->
+      <div class="bento-card identity">
+        <div class="avatar-ring">
+          <img src="https://picsum.photos/seed/wmd_user_yan/200/200" alt="燕同学" />
+        </div>
+        <h3>燕 · 同学</h3>
+        <p class="dept">中文系 · 24 级 · 燕园</p>
+        <p class="bio">"周三晚九点固定夜骑，欢迎一起。"</p>
+        <div class="badges">
+          <span class="badge badge-gold">夜骑×7</span>
+          <span class="badge badge-cyan">猫猫摄影师</span>
+          <span class="badge badge-paper">银杏季</span>
+        </div>
+      </div>
+
+      <!-- Radar -->
+      <div class="bento-card radar-card">
+        <div class="radar-head">
+          <small>Reputation Score</small>
+          <strong id="radarTotal">4.7</strong>
+          <em>基于 23 次匹配 · 17 条评价</em>
+        </div>
+        <div class="radar-wrap">
+          <svg id="radarSvg" viewBox="-160 -160 320 320" width="320" height="320" aria-label="信誉雷达"></svg>
+        </div>
+        <div class="radar-legend">
+          <span><i style="background:var(--cyan)"></i> 当前</span>
+          <span><i style="background:var(--mist);opacity:.6"></i> 全员均值</span>
+        </div>
+      </div>
+
+      <!-- Sliders to demo -->
+      <div class="bento-card radar-controls">
+        <h4>调一调四个维度，看雷达形状如何变化 ↓</h4>
+        <div class="slider-row">
+          <label>守约度 <output id="outPunc">4.8</output></label>
+          <input type="range" min="1" max="5" step="0.1" value="4.8" data-dim="punc" />
+        </div>
+        <div class="slider-row">
+          <label>边界感 <output id="outBnd">4.9</output></label>
+          <input type="range" min="1" max="5" step="0.1" value="4.9" data-dim="bnd" />
+        </div>
+        <div class="slider-row">
+          <label>舒适度 <output id="outCmf">4.6</output></label>
+          <input type="range" min="1" max="5" step="0.1" value="4.6" data-dim="cmf" />
+        </div>
+        <div class="slider-row">
+          <label>合拍度 <output id="outChm">4.5</output></label>
+          <input type="range" min="1" max="5" step="0.1" value="4.5" data-dim="chm" />
+        </div>
+        <p class="note">不会出现红色警告。低分只让形状凹陷，不让人难堪。</p>
+      </div>
+
+      <!-- Recent reviews -->
+      <div class="bento-card reviews">
+        <h4>Ta 的搭子说……</h4>
+        <ul class="review-list">
+          <li>"全程不刷手机，专注度满分。"<small>· 自习搭子</small></li>
+          <li>"骑得不快，会等我，路线很熟。"<small>· 夜骑搭子</small></li>
+          <li>"安静但不冷场，节奏舒服。"<small>· 银杏拍照搭子</small></li>
+          <li>"会带湿巾分享，太贴心。"<small>· 干饭搭子</small></li>
+        </ul>
+        <div class="review-foot">
+          <span>所有评价匿名 · 后端永不返回评价者身份</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ Solo Detail ============================ -->
+  <section class="solo" id="solo">
+    <header class="section-head">
+      <span class="kicker">04 · Solo · Immersive Reading</span>
+      <h2>让人慢下来，是这一页的全部任务。</h2>
+      <p>致敬 NYT Magazine 的杂志阅读节奏。底部浮动栏从"互动"切到"约 Ta 一起去"，是这页唯一的小心机。</p>
+    </header>
+
+    <article class="solo-article">
+      <div class="solo-cover">
+        <img src="https://picsum.photos/seed/wmd_solo_night/1600/980" alt="未名湖夜骑封面" />
+        <div class="solo-cover-mask"></div>
+        <div class="solo-cover-meta">
+          <span class="badge badge-gold">未名彩蛋 · 夜骑</span>
+        </div>
+      </div>
+
+      <div class="solo-body">
+        <h1 class="solo-title">未名湖夜骑路线 <br/><em>含猫猫出没点位</em></h1>
+        <div class="solo-byline">
+          <img src="https://picsum.photos/seed/wmd_writer/80/80" alt="" />
+          <div>
+            <strong>燕园·夜骑爱好者</strong>
+            <small>三天前 · 阅读 4 分钟</small>
+          </div>
+        </div>
+
+        <p class="solo-lead">每周三晚十点出发，西门 → 博雅塔 → 未名湖北岸 → 静园 → 回西门。全程 4.2 km，平均 22 分钟，会经过三个野猫聚集点。</p>
+
+        <p>夜里十点后的燕园是另一座学校。教学楼的灯零星熄灭，路灯把砖石小径染成暖橘色，未名湖的水面反着塔影，安静得像一首被反复听过的钢琴曲。我习惯在这个时候骑出宿舍——不是为了运动，更像一种 ritual。</p>
+
+        <figure class="solo-figure">
+          <img src="https://picsum.photos/seed/wmd_solo_route/1400/780" alt="路线手绘地图" />
+          <figcaption>路线手绘版 · 标注了三个猫猫聚集点</figcaption>
+        </figure>
+
+        <h3>路线分段</h3>
+        <p>西门进入后沿着南北主干道向北，第一个减速点在 <b>博雅塔西侧</b>——这里地砖有起伏，慢一点。绕过塔之后是未名湖北岸，这一段最美，但也最容易遇到散步的老师，一定要按车铃。</p>
+
+        <h3>关于猫</h3>
+        <p>静园四院后面有个小角落，住着一只胖橘叫"教务"，性格非常温和，会在你停下来的时候蹭过来。如果你只是路过、不打扰，它会蹲在那儿看你骑远。</p>
+
+        <p class="solo-end">— 写于一次夜骑回来的凌晨。</p>
+      </div>
+
+      <div class="solo-actionbar" id="soloActionbar">
+        <div class="action-stat">
+          <button class="reaction" data-reacted="false" id="reactionBtn">
+            <span class="heart" aria-hidden="true">♡</span>
+            <em id="likeNum">234</em>
+          </button>
+          <button class="reaction"><span>⊙</span><em>89</em></button>
+          <button class="reaction"><span>💬</span><em>18</em></button>
+          <button class="reaction"><span>↗</span><em>分享</em></button>
+        </div>
+        <button class="action-cta">一起夜骑 →</button>
+      </div>
+    </article>
+  </section>
+
+  <!-- ============================ Algorithm Lab ============================ -->
+  <section class="lab" id="lab">
+    <header class="section-head">
+      <span class="kicker">05 · Algorithm Lab</span>
+      <h2>把后端算法放在前端，让你看见每一个权重在做什么。</h2>
+      <p>三个交互模块：<b>热度公式</b>、<b>一键匹配评分</b>、<b>多样性兜底</b>。所有参数都可以拖动，结果实时刷新。</p>
+    </header>
+
+    <!-- 5.1 Hot Score -->
+    <div class="lab-card">
+      <div class="lab-card-head">
+        <span class="lab-no">5.1</span>
+        <h3>热度算法 · Hot Score</h3>
+        <span class="lab-tag">瀑布流排序的核心</span>
+      </div>
+
+      <div class="formula">
+        <div class="frac">
+          <span class="num">L + 0.6·B + 0.3·C − 1</span>
+          <span class="den">(T + 2)<sup>G</sup></span>
+        </div>
+        <span class="times">×</span>
+        <span class="log">log<sub>10</sub>(V + 10)</span>
+      </div>
+
+      <div class="lab-grid">
+        <div class="lab-controls">
+          <div class="ctrl">
+            <label>L · 点赞数 <output id="lblL">42</output></label>
+            <input type="range" id="inL" min="0" max="500" value="42" />
+          </div>
+          <div class="ctrl">
+            <label>B · 收藏数 <output id="lblB">15</output> <small>权重 0.6</small></label>
+            <input type="range" id="inB" min="0" max="200" value="15" />
+          </div>
+          <div class="ctrl">
+            <label>C · 评论数 <output id="lblC">8</output> <small>权重 0.3</small></label>
+            <input type="range" id="inC" min="0" max="200" value="8" />
+          </div>
+          <div class="ctrl">
+            <label>V · 浏览数 <output id="lblV">820</output> <small>对数压缩</small></label>
+            <input type="range" id="inV" min="0" max="20000" value="820" />
+          </div>
+          <div class="ctrl">
+            <label>T · 发布至今（小时） <output id="lblT">6</output></label>
+            <input type="range" id="inT" min="0" max="120" step="0.5" value="6" />
+          </div>
+          <div class="ctrl">
+            <label>G · 衰减指数 <output id="lblG">1.6</output> <small>HN 用 1.8，校园缓一点</small></label>
+            <input type="range" id="inG" min="1" max="2.5" step="0.05" value="1.6" />
+          </div>
+        </div>
+
+        <div class="lab-result">
+          <div class="result-num">
+            <small>hot_score</small>
+            <strong id="hotOut">8.07</strong>
+          </div>
+          <div class="result-bar"><div id="hotBar"></div></div>
+          <p class="result-hint" id="hotHint">这是一个"刚发出来就被认可"的帖子。</p>
+
+          <h5>同等热度对比</h5>
+          <table class="compare">
+            <thead><tr><th>场景</th><th>T</th><th>互动</th><th>score</th></tr></thead>
+            <tbody>
+              <tr><td>新帖小热</td><td>2h</td><td>10/5/3/100</td><td>3.81</td></tr>
+              <tr><td>老爆款</td><td>24h</td><td>100/30/20/5000</td><td>2.61</td></tr>
+              <tr><td>当前 ↑</td><td id="cmpT">6h</td><td id="cmpI">42/15/8/820</td><td id="cmpS">8.07</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5.2 Match scoring -->
+    <div class="lab-card">
+      <div class="lab-card-head">
+        <span class="lab-no">5.2</span>
+        <h3>一键匹配 · 候选人评分</h3>
+        <span class="lab-tag">信誉门当户对 + 距离 + 活跃度</span>
+      </div>
+
+      <div class="match-grid">
+        <div class="match-controls">
+          <div class="ctrl">
+            <label>我的信誉总分 <output id="meScoreOut">4.7</output></label>
+            <input type="range" id="meScore" min="3" max="5" step="0.1" value="4.7" />
+          </div>
+          <div class="ctrl">
+            <label>匹配半径（km）<output id="radiusOut">1.5</output></label>
+            <input type="range" id="radius" min="0.3" max="3" step="0.1" value="1.5" />
+          </div>
+          <div class="ctrl">
+            <label>信誉差容忍 <output id="tolOut">0.8</output></label>
+            <input type="range" id="tol" min="0.1" max="1.5" step="0.1" value="0.8" />
+          </div>
+          <div class="weights">
+            <p class="ctrl-foot">权重排序：<code>|Δ信誉|↑</code> → <code>距离↑</code> → <code>活跃度↓</code></p>
+          </div>
+        </div>
+
+        <div class="match-list" id="matchList"><!-- injected --></div>
+      </div>
+    </div>
+
+    <!-- 5.3 Diversification -->
+    <div class="lab-card">
+      <div class="lab-card-head">
+        <span class="lab-no">5.3</span>
+        <h3>多样性兜底 · Diversify</h3>
+        <span class="lab-tag">防止首页全是猫猫帖</span>
+      </div>
+
+      <div class="diversify">
+        <div class="diversify-col">
+          <h5>原始热榜 · Top 20</h5>
+          <div class="chip-row" id="rawList"></div>
+        </div>
+        <div class="diversify-arrow">→</div>
+        <div class="diversify-col">
+          <h5>多样化后 · 同分类 ≤ 3</h5>
+          <div class="chip-row" id="diverseList"></div>
+        </div>
+      </div>
+      <pre class="code-block"><code><span class="kw">function</span> <span class="fn">diversify</span>(top50, limit=20, maxPerCat=3) {
+  <span class="kw">const</span> bucket = <span class="fn">groupBy</span>(top50, p =&gt; p.category);
+  <span class="kw">const</span> result = [];
+  <span class="kw">let</span> idx = 0;
+  <span class="kw">while</span> (result.length &lt; limit) {
+    <span class="kw">for</span> (<span class="kw">const</span> cat <span class="kw">of</span> bucket.keys()) {
+      <span class="kw">if</span> ((bucket.get(cat) ?? []).length &gt; idx &amp;&amp;
+          result.<span class="fn">filter</span>(r =&gt; r.category === cat).length &lt; maxPerCat) {
+        result.<span class="fn">push</span>(bucket.get(cat)[idx]);
+        <span class="kw">if</span> (result.length === limit) <span class="kw">break</span>;
+      }
+    }
+    idx++;
+    <span class="kw">if</span> (idx &gt; 50) <span class="kw">break</span>;
+  }
+  <span class="kw">return</span> result;
+}</code></pre>
+    </div>
+  </section>
+
+  <!-- ============================ Footer ============================ -->
+  <footer class="foot">
+    <div class="foot-grid">
+      <div>
+        <h4>未名搭子</h4>
+        <p>燕园不缺一个新的流量黑洞，<br/>只缺一个让相遇更体面的小工具。</p>
+      </div>
+      <div>
+        <h5>设计原则</h5>
+        <ul>
+          <li>不做实时聊天</li>
+          <li>不做无限信息流</li>
+          <li>不做附近的人地图</li>
+          <li>不做付费会员</li>
+        </ul>
+      </div>
+      <div>
+        <h5>技术栈（设计层）</h5>
+        <ul>
+          <li>Next.js · Edge Runtime</li>
+          <li>PostgreSQL + PostGIS</li>
+          <li>Redis ZSET 热榜</li>
+          <li>CQRS 读写分离</li>
+        </ul>
+      </div>
+      <div>
+        <h5>本页</h5>
+        <ul>
+          <li>纯静态 HTML/CSS/JS</li>
+          <li>0 依赖 · 0 构建</li>
+          <li>所有算法可交互演示</li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot-copy">Draft v0.1 · 视觉与算法均为产品设计草案，未做生产级部署。</p>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
